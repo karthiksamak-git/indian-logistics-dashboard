@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time Indian Logistics Dashboard">
+    <title>Indian Logistics Intelligence Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body data-theme="light">
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar expanded" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-title">Logistics <span style="color: var(--action-primary);">AI</span></div>
+                <button class="toggle-btn" id="sidebar-toggle" aria-label="Toggle Sidebar">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="ph ph-squares-four" style="font-size: 1.5rem;"></i>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="ph ph-chart-line-up" style="font-size: 1.5rem;"></i>
+                    <span class="nav-label">Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="shipments">
+                    <i class="ph ph-truck" style="font-size: 1.5rem;"></i>
+                    <span class="nav-label">Shipments</span>
+                </a>
+                <a href="#" class="nav-item" data-page="vendors">
+                    <i class="ph ph-users" style="font-size: 1.5rem;"></i>
+                    <span class="nav-label">Vendors</span>
+                </a>
+
+                <div style="flex: 1;"></div>
+
+                <a href="#" class="nav-item" id="theme-toggle">
+                    <i class="ph ph-moon" style="font-size: 1.5rem;"></i>
+                    <span class="nav-label">Dark Mode</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" id="global-search"
+                        placeholder="Search tracking ID, pincode, city...">
+                </div>
+
+                <div class="user-profile">
+                    <div style="text-align: right; margin-right: 8px;">
+                        <div style="font-size: 0.875rem; font-weight: 600;">Live Data</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);" id="current-time-display"></div>
+                    </div>
+                    <div class="avatar">IN</div>
+                </div>
+            </header>
+
+            <!-- Page Container (SPA Style) -->
+            <div class="dashboard-scroll" id="page-container">
+                <!-- Dynamic content loads here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
