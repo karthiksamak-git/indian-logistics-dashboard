@@ -1,76 +1,34 @@
-# 🇮🇳 Indian Logistics Intelligence Platform
+<picture><img src=".github/cover.svg" width="100%" alt="Indian logistics"></picture>
 
-**A High-Performance, Real-Time Logistics Dashboard built for the Indian Supply Chain Ecosystem.**
+**Indian Logistics** is a browser dashboard for exploring routes, carrier activity, delivery status and shipment values across India. The dashboard generates a sample of 50 shipments in JavaScript.
 
-![Dashboard Preview](screenshots/dashboard.png)
+[Shipment table](screenshots/shipments.png) · [Analytics](screenshots/analytics.png) · [Dark theme](screenshots/darkmode.png) · [Data and rendering](script.js)
 
-## 🚀 Overview
+![Indian logistics dashboard](screenshots/dashboard.png)
 
-This project is a modern, responsive web application designed to track, analyze, and forecast logistics operations across India. It simulates a **real-time production environment** by generating realistic shipment data between major Indian hubs (Mumbai, Delhi, Bengaluru, Chennai, etc.), complete with live currency conversion (INR), weather updates, and dynamic routing logic.
+## Run locally
 
-**No API Keys Required:** The system runs principally on a robust local data generator, ensuring 100% uptime and privacy while still fetching non-critical data (weather) from external sources.
+Serve the project root with Python 3. The application uses plain HTML, CSS and JavaScript.
 
-## ✨ Key Features
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-### 1. 📦 Real-Time Shipment Tracking
-- **Live Data Generator**: Simulates 50+ active shipments traversing real Indian pincodes.
-- **Geospatial Logic**: Calculates actual distances (km) using Haversine formula between Indian cities.
-- **Detailed Metrics**: Tracks Status (In Transit, Delivered), Commodity Type, Weight, and Value.
+Open `http://127.0.0.1:8000/`. The page loads Chart.js and Phosphor icons from CDNs. If the charts are blank, check that the browser can reach those dependencies.
 
-### 2. 💰 Indian Market Context
-- **Currency Intelligence**: All financials are processed in **Indian Rupees (₹)** with real-time exchange rate logic.
-- **Carrier Integration**: Tracking performance of major partners like *Blue Dart, DTDC, DHL India, and Delhivery*.
-- **Commodity profiles**: Specific logic for Textiles, Pharmaceuticals, Electronics, and Auto Parts.
+## Explore the data
 
-### 3. 📊 Advanced Analytics
-- **Interactive Charts**: Visual breakdown of Revenue by State, Commodity Distribution, and Route Volume.
-- **Performance Metrics**: Vendor rating systems and route efficiency scoring.
-- **Export Capable**: Download shipment manifests as CSV instantly.
+1. Start on the overview and compare shipment counts across statuses.
+2. Inspect an origin, destination and carrier in the shipments view.
+3. Open analytics, then export a CSV and compare a tracking ID against the table before the dataset refreshes.
+4. Switch the theme and reload. The theme preference persists locally while the simulated shipments may change.
 
-### 4. 🎨 Modern UX/UI
-- **Dark Mode**: Fully supported, persistent dark/light theme switching.
-- **Response Design**: Works on Desktop, Tablet, and Mobile.
-- **Zero-Refresh SPA**: Single Page Application architecture for instant navigation.
+## Data sources
 
-## 📸 Gallery
+| Data | Origin |
+| --- | --- |
+| Routes, cargo, carriers and tracking IDs | Browser-generated examples in [script.js](script.js) |
+| Weather and exchange rates | External requests with fallback values when unavailable |
+| Theme | Local storage, [variables](styles/variables.css) and [layout styles](styles/main.css) |
 
-### Analytics & Insights
-Deep dive into state-wise performance and revenue trends.
-![Analytics View](screenshots/analytics.png)
-
-### Detailed Shipment Manifest
-Complete sortable and searchable table of all active operations.
-![Shipments View](screenshots/shipments.png)
-
-### Theme Support
-Seamless switching between Light and Dark modes for any operating environment.
-![Light Mode](screenshots/darkmode.png)
-
-## 🛠️ Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/karthiksamit/indian-logistics-dashboard.git
-   ```
-
-2. **Navigate to directory**
-   ```bash
-   cd indian-logistics-dashboard
-   ```
-
-3. **Run locally** (No build build step required!)
-   Simply open `index.html` in your browser, or run a python server:
-   ```bash
-   python -m http.server
-   ```
-   Then visit `http://localhost:8000`
-
-## 💻 Tech Stack
-
-- **Core**: HTML5, Modern CSS3 (Variables, Flexbox/Grid), Vanilla JavaScript (ES6+)
-- **Visualization**: Chart.js
-- **Icons**: Phosphor Icons
-- **Data**: Internal Logic Engine + Open-Meteo API (Weather) + ExchangeRate-API
-
----
-*Built with ❤️ for the Indian Logistics Industry*
+The shipment values are suitable for demonstrating filters and visualizations. They do not represent a live fleet or an operational ledger.
